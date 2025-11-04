@@ -33,36 +33,41 @@ pygame.init()
 # else:
 #     print("The ball won't reach the paddle.")
 
-screen = pygame.display.set_mode((1280,720))
+screen = pygame.display.set_mode((1280,1080))
 
 clock = pygame.time.Clock()
 
+color = 255
+
+import pygame
+from pygame.locals import *
+
+pygame.init()
+
+
 while True:
-    # Process player inputs.
+    # Leave game managment
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             raise SystemExit
-
-    # Do logical updates here.
-
     if pygame.key.get_pressed()[pygame.K_ESCAPE]:
         pygame.quit()
         raise SystemExit
 
-    # screen.fill("blue")  # Fill the display with a solid color
-
-    # Render the graphics here.
-
+    # Color background managment
+    if pygame.key.get_pressed()[pygame.K_a]:
+        color += 2
     if pygame.key.get_pressed()[pygame.K_z]:
-        screen.fill("black")
-    if pygame.key.get_pressed()[pygame.K_s]:
-        screen.fill("blue")
-    if pygame.key.get_pressed()[pygame.K_d]:
-        screen.fill("grey")
-    if pygame.key.get_pressed()[pygame.K_q]:
-        screen.fill("green")
+        color -= 2
+    screen.fill(color)
+    if color > 255:
+        color = 255
+    if color < -255:
+        color = -255
+    screen.blit(perso, (-100,30))
+    screen.blit(perso2, (1050,30))
 
-
-    pygame.display.flip()  # Refresh on-screen display
-    clock.tick(60)         # wait until next frame (at 60 FPS)
+    # Refresh managment
+    pygame.display.flip()
+    clock.tick(60)
