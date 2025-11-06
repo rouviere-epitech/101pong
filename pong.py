@@ -7,8 +7,8 @@ while True:
     try:
         try:
             if sys.argv[8] != None:
-                break
-        except IndexError:
+                exit(84)
+        except:
             if sys.argv[1] == "-h":
                 print("Usage")
                 print("     ./101pong x0 y0 z0 x1 y1 z1 n")
@@ -62,53 +62,52 @@ while True:
                 print(float(angle_correct/100), "degrees")
             else:
                 print("The ball won't reach the paddle.")
+
+            # screen = pygame.display.set_mode((1280,1080))
+
+            # clock = pygame.time.Clock()
+
+            # color = 255
+
+            # temp = 0
+
+            # pygame.init()
+
+
+            # while True:
+            #     # Leave game managment
+            #     for event in pygame.event.get():
+            #         if event.type == pygame.QUIT:
+            #             pygame.quit()
+            #             raise SystemExit
+            #     if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+            #         pygame.quit()
+            #         raise SystemExit
+
+            #     # Color background managment
+            #     if pygame.key.get_pressed()[pygame.K_a]:
+            #         color += 2
+            #     if pygame.key.get_pressed()[pygame.K_z]:
+            #         color -= 2
+            #     if temp == 1:
+            #         color-=3
+            #     if temp == 0:
+            #         color+=3
+            #     if color >= 255:
+            #         temp = 1
+            #     if color <= -255:
+            #         temp = 0
+            #     screen.fill(color)
+            #     screen.blit(perso, (-100,30))
+            #     screen.blit(perso2, (1050,30))
+
+            #     # Refresh managment
+            #     pygame.display.flip()
+            #     clock.tick(60)
             break
-    except IndexError:
-        break
+    except:
+        exit(84)
 
     
 
-    # screen = pygame.display.set_mode((1280,1080))
-
-    # clock = pygame.time.Clock()
-
-    # color = 255
-
-    # temp = 0
-
-    # import pygame
-    # from pygame.locals import *
-
-    # pygame.init()
-
-
-    # while True:
-    #     # Leave game managment
-    #     for event in pygame.event.get():
-    #         if event.type == pygame.QUIT:
-    #             pygame.quit()
-    #             raise SystemExit
-    #     if pygame.key.get_pressed()[pygame.K_ESCAPE]:
-    #         pygame.quit()
-    #         raise SystemExit
-
-    #     # Color background managment
-    #     if pygame.key.get_pressed()[pygame.K_a]:
-    #         color += 2
-    #     if pygame.key.get_pressed()[pygame.K_z]:
-    #         color -= 2
-    #     if temp == 1:
-    #         color-=3
-    #     if temp == 0:
-    #         color+=3
-    #     if color >= 255:
-    #         temp = 1
-    #     if color <= -255:
-    #         temp = 0
-    #     screen.fill(color)
-    #     screen.blit(perso, (-100,30))
-    #     screen.blit(perso2, (1050,30))
-
-    #     # Refresh managment
-    #     pygame.display.flip()
-    #     clock.tick(60)
+    
