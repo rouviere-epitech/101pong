@@ -71,3 +71,7 @@ if temp == 0:
         print(float(angle_correct/100), "degrees")
     else:
         print("The ball won't reach the paddle.")
+    exit(0)
+
+if temp == 1:
+    exit(84)
