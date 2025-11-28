@@ -118,6 +118,27 @@ while True:
             light_c = light_grey
             ball_c = ball_col
         tempo = 11
+    elif (tempo == 1):
+        if (maw == 1):
+            back_c = back_col_1
+            light_c = light_grey_1
+            ball_c = ball_col_1
+        if (maw == 2):
+            back_c = back_col_2
+            light_c = light_grey_2
+            ball_c = ball_col_2
+        if (maw == 3):
+            back_c = back_col_3
+            light_c = light_grey_3
+            ball_c = ball_col_3
+        if (maw == 4):
+            back_c = back_col_4
+            light_c = light_grey_4
+            ball_c = ball_col_4
+        if (maw == 5):
+            back_c = back_col
+            light_c = light_grey
+            ball_c = ball_col
 
     screen.fill(back_c)
     pygame.draw.rect(screen, light_c, player)
