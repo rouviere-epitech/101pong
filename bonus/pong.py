@@ -82,7 +82,7 @@ while True:
     if (ball.right <= 0):
         ball.x = screen_width / 2 - 15
         ball.y = screen_height / 2 - 15
-        x_ball_speed = 16
+        x_ball_speed = 6
         score_player += 1
         velocity_of_bars = 2
         tempo -= 1
@@ -90,7 +90,7 @@ while True:
     if (ball.left >= screen_width):
         ball.x = screen_width / 2 - 15
         ball.y = screen_height / 2 - 15
-        x_ball_speed = -16 
+        x_ball_speed = -6
         score_opponent += 1
         velocity_of_bars = 2
         tempo -= 1
@@ -145,9 +145,9 @@ while True:
     pygame.draw.rect(screen, light_c, opponent)
     pygame.draw.aaline(screen, light_c, (screen_width / 2, screen_height), (screen_width / 2, 0), 5)
     pygame.draw.ellipse(screen, ball_c, ball)
-    scoretext = myfont.render("{0}".format(score_player), 1, (light_grey))
+    scoretext = myfont.render("{0}".format(score_player - 1), 1, (light_grey))
     screen.blit(scoretext, (2*screen_width/3, 10))
-    scoretext = myfont.render("{0}".format(score_opponent), 1, (light_grey))
+    scoretext = myfont.render("{0}".format(score_opponent - 1), 1, (light_grey))
     screen.blit(scoretext, (screen_width/3 - 75, 10))
     # Refresh managment
     pygame.display.flip()
